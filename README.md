@@ -2,7 +2,7 @@
 
 Persist and retrieve a user profile across activity restarts.
 
-[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-sharedprefs-profile-store/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
+[Download debug APKs](https://github.com/YeshwanthRajSelvaraj/android-profile-prefs-app/releases/tag/debug-1) &middot; [Architecture](#end-to-end-architecture) &middot; [Tech stack](#tech-stack) &middot; [Build and install](#build-and-install)
 
 ## End-to-End Architecture
 
@@ -54,8 +54,8 @@ Use **JDK 21**, Android Studio, and an Android SDK with the target platform inst
 | `app` | `com.yesh.sharedpreferences` | 24 | 36.1 | [Java](app/src/main/java) |
 
 ```sh
-git clone https://github.com/YeshwanthRajSelvaraj/android-sharedprefs-profile-store.git
-cd android-sharedprefs-profile-store
+git clone https://github.com/YeshwanthRajSelvaraj/android-profile-prefs-app.git
+cd android-profile-prefs-app
 ./gradlew assembleDebug testDebugUnitTest
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
