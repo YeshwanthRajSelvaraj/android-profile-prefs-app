@@ -22,11 +22,11 @@ public class MainActivity extends AppCompatActivity {
     // SharedPreferences file name and keys
     private static final String PREF_NAME = "StudentPrefs";
     private static final String KEY_NAME = "student_name";
-    private static final String KEY_ROLL = "student_roll";
+    private static final String KEY_PROFILE_ID = "student_roll";
 
     // View references
     private TextInputEditText etStudentName;
-    private TextInputEditText etRollNumber;
+    private TextInputEditText etProfileId;
     private Button btnSave;
     private Button btnLoad;
     private Button btnClear;
@@ -50,7 +50,7 @@ public class MainActivity extends AppCompatActivity {
 
         // Initialize UI components
         etStudentName = findViewById(R.id.etStudentName);
-        etRollNumber = findViewById(R.id.etRollNumber);
+        etProfileId = findViewById(R.id.etProfileId);
         btnSave = findViewById(R.id.btnSave);
         btnLoad = findViewById(R.id.btnLoad);
         btnClear = findViewById(R.id.btnClear);
@@ -73,7 +73,7 @@ public class MainActivity extends AppCompatActivity {
      */
     private void saveProfileData() {
         String name = etStudentName.getText() != null ? etStudentName.getText().toString().trim() : "";
-        String roll = etRollNumber.getText() != null ? etRollNumber.getText().toString().trim() : "";
+        String roll = etProfileId.getText() != null ? etProfileId.getText().toString().trim() : "";
 
         // Validate inputs
         if (TextUtils.isEmpty(name)) {
@@ -83,15 +83,15 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (TextUtils.isEmpty(roll)) {
-            etRollNumber.setError("Please enter roll number");
-            etRollNumber.requestFocus();
+            etProfileId.setError("Please enter profile ID");
+            etProfileId.requestFocus();
             return;
         }
 
         // Write to SharedPreferences using Editor
         SharedPreferences.Editor editor = sharedPreferences.edit();
         editor.putString(KEY_NAME, name);
-        editor.putString(KEY_ROLL, roll);
+        editor.putString(KEY_PROFILE_ID, roll);
         editor.apply(); // Asynchronous disk write
 
         Toast.makeText(this, "Profile Saved to SharedPreferences!", Toast.LENGTH_SHORT).show();
@@ -103,11 +103,11 @@ public class MainActivity extends AppCompatActivity {
      */
     private void loadProfileData(boolean showToast) {
         String name = sharedPreferences.getString(KEY_NAME, null);
-        String roll = sharedPreferences.getString(KEY_ROLL, null);
+        String roll = sharedPreferences.getString(KEY_PROFILE_ID, null);
 
         if (name != null && roll != null) {
             etStudentName.setText(name);
-            etRollNumber.setText(roll);
+            etProfileId.setText(roll);
             updateDisplayCard(name, roll);
             if (showToast) {
                 Toast.makeText(this, "Profile Loaded Successfully!", Toast.LENGTH_SHORT).show();
@@ -131,9 +131,9 @@ public class MainActivity extends AppCompatActivity {
 
         // Reset UI form fields
         etStudentName.setText("");
-        etRollNumber.setText("");
+        etProfileId.setText("");
         etStudentName.setError(null);
-        etRollNumber.setError(null);
+        etProfileId.setError(null);
 
         tvDisplayDetails.setText("Profile data cleared.");
         Toast.makeText(this, "SharedPreferences Cleared!", Toast.LENGTH_SHORT).show();
@@ -143,7 +143,7 @@ public class MainActivity extends AppCompatActivity {
      * Helper method to update the result display card
      */
     private void updateDisplayCard(String name, String roll) {
-        String details = "• Name: " + name + "\n• Roll Number: " + roll;
+        String details = "• Name: " + name + "\n• Profile ID: " + roll;
         tvDisplayDetails.setText(details);
     }
 }

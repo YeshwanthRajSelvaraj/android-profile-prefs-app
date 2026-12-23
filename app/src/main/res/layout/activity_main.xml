@@ -52,17 +52,17 @@
                     android:inputType="textPersonName" />
             </com.google.android.material.textfield.TextInputLayout>
 
-            <!-- Input Roll Number -->
+            <!-- Input Profile ID -->
             <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilRollNo"
+                android:id="@+id/tilProfileId"
                 style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:hint="Roll Number">
+                android:hint="Profile ID">
 
                 <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etRollNumber"
+                    android:id="@+id/etProfileId"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="textCapCharacters|textNoSuggestions" />
